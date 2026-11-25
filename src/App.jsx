@@ -2,8 +2,57 @@
 import './App.css';
 import Hero3D from './Hero3D';
 import { motion } from 'framer-motion';
+import { useState } from 'react';
+import axios from 'axios';
 
 function App() {
+  const [formData, setFormData] = useState({
+  name: '',
+  email: '',
+  subject: '',
+  message: ''
+});
+
+const [loading, setLoading] = useState(false);
+const [status, setStatus] = useState('');
+
+const handleChange = (e) => {
+  setFormData({
+    ...formData,
+    [e.target.name]: e.target.value
+  });
+};
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  setLoading(true);
+  setStatus('');
+
+  try {
+    const response = await axios.post(
+      'http://127.0.0.1:8000/api/contact',
+      formData
+    );
+
+    setStatus(response.data.message);
+
+    setFormData({
+      name: '',
+      email: '',
+      subject: '',
+      message: ''
+    });
+
+  } catch (error) {
+    setStatus(
+      error.response?.data?.detail ||
+      'Something went wrong. Please try again.'
+    );
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <div className="portfolio">
 
@@ -368,11 +417,11 @@ function App() {
   </div>
 </section>
 
-
 {/* Contact Section */}
 <section className="contact" id="contact">
 
   <p className="section-label">GET IN TOUCH</p>
+
   <h2>Let's Work <span>Together</span></h2>
 
   <p className="contact-description">
@@ -387,30 +436,73 @@ function App() {
 
       <p>Email: YOUR_EMAIL@gmail.com</p>
 
-      <a href="https://www.linkedin.com/in/sanga-keerthana-a9b259320"
-         target="_blank" rel="noreferrer">
+      <a
+        href="https://www.linkedin.com/in/sanga-keerthana-a9b259320"
+        target="_blank"
+        rel="noreferrer"
+      >
         LinkedIn Profile ↗
       </a>
 
-      <a href="https://github.com/keerthanasanga"
-         target="_blank" rel="noreferrer">
+      <a
+        href="https://github.com/keerthanasanga"
+        target="_blank"
+        rel="noreferrer"
+      >
         GitHub Profile ↗
       </a>
     </div>
 
-    <form className="contact-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        alert("Thanks for reaching out!");
-      }}>
+    <form className="contact-form" onSubmit={handleSubmit}>
 
-      <input type="text" placeholder="Your Name" required />
+      <input
+        type="text"
+        name="name"
+        placeholder="Your Name"
+        value={formData.name}
+        onChange={handleChange}
+        required
+        minLength={2}
+      />
 
-      <input type="email" placeholder="Your Email" required />
+      <input
+        type="email"
+        name="email"
+        placeholder="Your Email"
+        value={formData.email}
+        onChange={handleChange}
+        required
+      />
 
-      <textarea placeholder="Your Message" rows="5" required />
+      <input
+        type="text"
+        name="subject"
+        placeholder="Subject"
+        value={formData.subject}
+        onChange={handleChange}
+        required
+        minLength={3}
+      />
 
-      <button type="submit">Send Message</button>
+      <textarea
+        name="message"
+        placeholder="Your Message"
+        rows="5"
+        value={formData.message}
+        onChange={handleChange}
+        required
+        minLength={10}
+      />
+
+      <button type="submit" disabled={loading}>
+        {loading ? 'Sending...' : 'Send Message'}
+      </button>
+
+      {status && (
+        <p className="contact-status" role="status">
+          {status}
+        </p>
+      )}
 
     </form>
 

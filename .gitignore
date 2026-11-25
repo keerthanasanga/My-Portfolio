@@ -27,3 +27,17 @@ node_modules
 dist
 .env
 .env.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python backend
+backend/venv/
+__pycache__/
+*.pyc
+
+# React
+node_modules/
+dist/

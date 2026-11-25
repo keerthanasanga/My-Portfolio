@@ -1151,3 +1151,15 @@ body {
     height: 420px;
   }
 }
+
+.contact-status {
+  margin-top: 15px;
+  color: #a78bfa;
+  font-size: 14px;
+  text-align: center;
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
