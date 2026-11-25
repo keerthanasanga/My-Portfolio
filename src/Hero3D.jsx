@@ -1,79 +1,126 @@
 
+// import { Canvas } from '@react-three/fiber';
+// import { Sparkles } from '@react-three/drei';
+
+// function Hero3D() {
+//   return (
+//     <div className="hero-3d">
+
+//       {/* 3D animated particle background */}
+//       <div className="hero-particles">
+//         <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
+//           <ambientLight intensity={1} />
+
+//           <Sparkles
+//             count={120}
+//             scale={[8, 6, 4]}
+//             size={3}
+//             speed={0.4}
+//             opacity={0.7}
+//             color="#a78bfa"
+//           />
+//         </Canvas>
+//       </div>
+
+//       {/* Glowing orbital rings */}
+//       <div className="orbit orbit-one"></div>
+//       <div className="orbit orbit-two"></div>
+
+//       {/* Your portrait */}
+//       <div className="portrait-wrapper">
+//         <div className="portrait-glow"></div>
+
+//         <img
+//           src="/keerthana.png"
+//           alt="Keerthana Sanga"
+//           className="hero-portrait"
+//         />
+//       </div>
+
+//       {/* Floating technology cards */}
+//       <div className="floating-tech tech-react">
+//         ⚛️ <span>React</span>
+//       </div>
+
+//       <div className="floating-tech tech-java">
+//         ☕ <span>Java</span>
+//       </div>
+
+//       <div className="floating-tech tech-ai">
+//         ✨ <span>AI</span>
+//       </div>
+
+//       <div className="floating-tech tech-code">
+//         {'</>'} <span>Code</span>
+//       </div>
+
+//     </div>
+//   );
+// }
+
+// export default Hero3D;
+
+
+
 import { useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-
-import { Float, Sparkles } from '@react-three/drei';
-
-
-
-function FloatingObject() {
-  const objectRef = useRef();
-
-  useFrame((state, delta) => {
-    if (objectRef.current) {
-
-      // Automatic rotation
-      objectRef.current.rotation.y += delta * 0.3;
-
-      // Follow mouse movement smoothly
-      const targetX = state.pointer.y * 0.4;
-      const targetY = state.pointer.x * 0.6;
-
-      objectRef.current.rotation.x +=
-        (targetX - objectRef.current.rotation.x) * 0.04;
-
-      objectRef.current.rotation.y +=
-        (targetY - objectRef.current.rotation.y) * 0.04;
-    }
-  });
-
-  return (
-    <Float
-      speed={2}
-      rotationIntensity={0.5}
-      floatIntensity={1}
-    >
-      <mesh ref={objectRef}>
-        <torusKnotGeometry args={[1, 0.3, 128, 24]} />
-
-        <meshStandardMaterial
-          color="#a78bfa"
-          metalness={0.8}
-          roughness={0.2}
-        />
-      </mesh>
-    </Float>
-  );
-}
+import { Canvas } from '@react-three/fiber';
+import { Sparkles } from '@react-three/drei';
 
 function Hero3D() {
+  const heroRef = useRef(null);
+
+  const handleMouseMove = (event) => {
+    const bounds = heroRef.current.getBoundingClientRect();
+
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+
+    heroRef.current.style.setProperty('--mouse-x', `${(x - 0.5) * 2}`);
+    heroRef.current.style.setProperty('--mouse-y', `${(y - 0.5) * 2}`);
+  };
+
+  const handleMouseLeave = () => {
+    heroRef.current.style.setProperty('--mouse-x', '0');
+    heroRef.current.style.setProperty('--mouse-y', '0');
+  };
+
   return (
-    <div className="hero-3d">
-      <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-        <ambientLight intensity={1} />
+    <div
+      className="hero-3d"
+      ref={heroRef}
+      onPointerMove={handleMouseMove}
+      onPointerLeave={handleMouseLeave}
+    >
+      <div className="hero-particles">
+        <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
+          <ambientLight intensity={1} />
+          <Sparkles
+            count={120}
+            scale={[8, 6, 4]}
+            size={3}
+            speed={0.4}
+            opacity={0.7}
+            color="#a78bfa"
+          />
+        </Canvas>
+      </div>
 
-        <directionalLight
-          position={[3, 3, 3]}
-          intensity={3}
+      <div className="orbit orbit-one"></div>
+      <div className="orbit orbit-two"></div>
+
+      <div className="portrait-wrapper">
+        <div className="portrait-glow"></div>
+        <img
+          src="/keerthana.png"
+          alt="Keerthana Sanga"
+          className="hero-portrait"
         />
+      </div>
 
-        <pointLight
-          position={[-3, -2, 2]}
-          intensity={2}
-          color="#8b5cf6"
-        />
-        <Sparkles
-  count={120}
-  scale={[8, 6, 4]}
-  size={3}
-  speed={0.4}
-  opacity={0.7}
-  color="#a78bfa"
-/>
-
-
-        <FloatingObject />
-      </Canvas>
+      <div className="floating-tech tech-react">⚛️ <span>React</span></div>
+      <div className="floating-tech tech-java">☕ <span>Java</span></div>
+      <div className="floating-tech tech-ai">✨ <span>AI</span></div>
+      <div className="floating-tech tech-code">{'</>'} <span>Code</span></div>
     </div>
   );
 }

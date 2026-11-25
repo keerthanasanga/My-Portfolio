@@ -1,8 +1,173 @@
-html {
-  scroll-behavior: smooth;
+
+.hero-3d {
+  position: relative;
+  width: 100%;
+  height: 550px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.portrait-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 340px;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: portraitFloat 4s ease-in-out infinite;
+}
+
+.hero-portrait {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.45));
+}
+
+.portrait-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  background: #7c3aed;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.orbit {
+  position: absolute;
+  z-index: 1;
+  width: 440px;
+  height: 150px;
+  border: 2px solid rgba(167, 139, 250, 0.8);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.orbit-one {
+  animation: orbitGlow 4s ease-in-out infinite;
+}
+
+.orbit-two {
+  width: 490px;
+  height: 190px;
+  border-color: rgba(56, 189, 248, 0.65);
+  transform: rotate(25deg);
+  animation: orbitGlow 5s ease-in-out infinite reverse;
+}
+
+.floating-tech {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  background: rgba(30, 20, 65, 0.65);
+  border: 1px solid rgba(167, 139, 250, 0.7);
+  border-radius: 15px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.3);
+  animation: techFloat 3s ease-in-out infinite;
+}
+
+.tech-react {
+  top: 15%;
+  left: 8%;
+}
+
+.tech-java {
+  top: 18%;
+  right: 8%;
+  animation-delay: 0.5s;
+}
+
+.tech-ai {
+  bottom: 22%;
+  left: 5%;
+  animation-delay: 1s;
+}
+
+.tech-code {
+  bottom: 18%;
+  right: 5%;
+  animation-delay: 1.5s;
+}
+
+@keyframes portraitFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes techFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(3deg);
+  }
+}
+
+@keyframes orbitGlow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-3d {
+    height: 430px;
+  }
+
+  .portrait-wrapper {
+    width: 260px;
+    height: 360px;
+  }
+
+  .orbit {
+    width: 330px;
+    height: 110px;
+  }
+
+  .orbit-two {
+    width: 350px;
+    height: 140px;
+  }
+
+  .floating-tech {
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+
+  .tech-react {
+    left: 0;
+  }
+
+  .tech-java {
+    right: 0;
+  }
 }

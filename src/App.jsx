@@ -63,7 +63,7 @@ function App() {
 
       </section>
 
-      
+ 
 {/* About Section */}
 <motion.section
   className="about"
@@ -76,26 +76,99 @@ function App() {
   <p className="section-label">GET TO KNOW ME</p>
   <h2>About <span>Me</span></h2>
 
-  <p className="about-text">
-    I'm Keerthana Sanga, a Computer Science Engineering
-    student passionate about technology and software
-    development. I enjoy creating websites, learning
-    new technologies and solving programming problems.
+  <div className="about-container">
 
-    My goal is to become a skilled Full Stack Developer
-    and build meaningful digital products.
-  </p>
+    {/* Profile Image */}
+    <motion.div
+      className="about-image"
+      initial={{ opacity: 0, x: -60 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8 }}
+      whileHover={{ scale: 1.04, rotate: 2 }}
+    >
+      <div className="about-image-glow"></div>
+      <img src="/keerthana.png" alt="Keerthana Sanga" />
+      <div className="image-caption">
+        <span>✨</span> Creative Mind. Curious Developer.
+      </div>
+    </motion.div>
 
-  <div className="about-cards">
-    <div className="info-card">
-      <h3>Education</h3>
-      <p>B.Tech - Computer Science Engineering</p>
-    </div>
+    {/* About Content */}
+    <motion.div
+      className="about-content"
+      initial={{ opacity: 0, x: 60 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, delay: 0.2 }}
+    >
+      <h3>Hello! I'm <span>Keerthana Sanga</span></h3>
 
-    <div className="info-card">
-      <h3>Career Goal</h3>
-      <p>Full Stack Developer</p>
-    </div>
+      <p className="about-text">
+        I'm a Computer Science Engineering student who loves
+        exploring technology and turning creative ideas into
+        real-world digital experiences.
+      </p>
+
+      <p className="about-text">
+        I'm currently learning Java, Data Structures and
+        Algorithms, React and full-stack development.
+        I enjoy building projects, solving problems and
+        continuously improving my technical skills.
+      </p>
+
+      <p className="about-text">
+        My ambition is to become a skilled Full Stack Developer
+        and create meaningful applications that make a difference.
+      </p>
+
+      {/* Interactive Information Cards */}
+      
+<div className="about-cards">
+
+  <motion.div className="info-card card-education"
+    whileHover={{ y: -8, scale: 1.04 }}>
+    <span className="info-icon">🎓</span>
+    <h3>Education</h3>
+    <p>B.Tech in Computer Science Engineering</p>
+  </motion.div>
+
+  <motion.div className="info-card card-interests"
+    whileHover={{ y: -8, scale: 1.04 }}>
+    <span className="info-icon">💻</span>
+    <h3>Interests</h3>
+    <p>Web Development, AI and Problem Solving</p>
+  </motion.div>
+
+  <motion.div className="info-card card-learning"
+    whileHover={{ y: -8, scale: 1.04 }}>
+    <span className="info-icon">⚡</span>
+    <h3>Currently Learning</h3>
+    <p>Java, DSA, React and Full Stack Development</p>
+  </motion.div>
+
+  <motion.div className="info-card card-goal"
+    whileHover={{ y: -8, scale: 1.04 }}>
+    <span className="info-icon">🚀</span>
+    <h3>Career Goal</h3>
+    <p>Become a Full Stack Developer and build impactful products</p>
+  </motion.div>
+
+</div>
+
+
+      {/* Interactive More About Me */}
+      <details className="about-more">
+        <summary>Discover More About Me <span>＋</span></summary>
+        <p>
+          I enjoy learning new technologies, developing creative
+          projects and challenging myself with programming problems.
+          I believe consistent learning and curiosity are the keys
+          to becoming a better developer.
+        </p>
+      </details>
+
+    </motion.div>
   </div>
 </motion.section>
 
