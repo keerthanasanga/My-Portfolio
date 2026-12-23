@@ -2,7 +2,7 @@
 import './App.css';
 import Hero3D from './Hero3D';
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 
 function App() {
@@ -12,6 +12,68 @@ function App() {
   subject: '',
   message: ''
 });
+
+const [activeSection, setActiveSection] = useState('home');
+const [menuOpen, setMenuOpen] = useState(false);
+const navItems = [
+  { name: 'Home', id: 'home' },
+  { name: 'About', id: 'about' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Education', id: 'education' },
+  { name: 'Achievements', id: 'achievements' },
+  { name: 'Projects', id: 'projects' },
+  { name: 'Contact', id: 'contact' }
+];  
+
+const projects = [
+  {
+    title: "Library Management System",
+    description:
+      "A system to manage books, student records, book issuing, and returns efficiently.",
+    technologies: ["Java", "MySQL", "HTML", "CSS"],
+    github: "YOUR_GITHUB_REPOSITORY_LINK",
+    demo: "",
+  },
+  {
+    title: "Tic Tac Toe",
+    description:
+      "An interactive Tic Tac Toe game with a clean interface and game-winning logic.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    github: "YOUR_GITHUB_REPOSITORY_LINK",
+    demo: "",
+  },
+  {
+    title: "Resume Craft",
+    description:
+      "A project designed to help users create and organize professional resumes.",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    github: "YOUR_GITHUB_REPOSITORY_LINK",
+    demo: "",
+  },
+];
+
+useEffect(() => {
+  const sections = navItems
+    .map((item) => document.getElementById(item.id))
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    },
+    {
+      rootMargin: '-25% 0px -65% 0px'
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+
+  return () => observer.disconnect();
+}, []);
 
 const [loading, setLoading] = useState(false);
 const [status, setStatus] = useState('');
@@ -57,23 +119,47 @@ const handleSubmit = async (e) => {
     <div className="portfolio">
 
       {/* Navbar */}
-      <nav className="navbar">
-        <h2 className="logo">KS.</h2>
+  {/* Navbar */}
+<nav className="navbar">
 
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
-        </div>
+  <h2 className="logo">KS.</h2>
 
-        <a href="#contact" className="hire-btn">
-          Let's Talk
-        </a>
-      </nav>
+  <div className={`nav-links ${menuOpen ? 'show-menu' : ''}`}>
+    {navItems.map((item) => (
+      <a
+        key={item.id}
+        href={`#${item.id}`}
+        className={activeSection === item.id ? 'active' : ''}
+        onClick={() => {
+          setActiveSection(item.id);
+          setMenuOpen(false);
+        }}
+      >
+        {item.name}
+      </a>
+    ))}
+  </div>
+
+  <a
+    href="#contact"
+    className="hire-btn"
+    onClick={() => setMenuOpen(false)}
+  >
+    Let's Talk
+  </a>
+
+  <button
+    className={`menu-toggle ${menuOpen ? 'open' : ''}`}
+    onClick={() => setMenuOpen(!menuOpen)}
+    aria-label="Toggle navigation menu"
+    aria-expanded={menuOpen}
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+</nav>
 
       {/* Hero Section */}
       <section className="hero" id="home">
@@ -137,7 +223,7 @@ const handleSubmit = async (e) => {
       whileHover={{ scale: 1.04, rotate: 2 }}
     >
       <div className="about-image-glow"></div>
-      <img src="/keerthana.png" alt="Keerthana Sanga" />
+      <img src="/keerthi.png" alt="Keerthana Sanga" />
       <div className="image-caption">
         <span>✨</span> Creative Mind. Curious Developer.
       </div>
@@ -271,93 +357,72 @@ const handleSubmit = async (e) => {
 </section>
 
 
-{/* Projects Section */}
-<section className="projects" id="projects">
-
-  <p className="section-label">MY RECENT WORK</p>
-  <h2>Featured <span>Projects</span></h2>
-
-  <p className="projects-description">
-    Here are some projects I've worked on
-    using different technologies.
-  </p>
-
+<section id="projects" className="projects-section">
   <motion.div
-  className="projects-grid"
-  initial="hidden"
-  whileInView="visible"
-  viewport={{ once: true, amount: 0.2 }}
-  variants={{
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  }}
->
-    <div className="project-card">
-      <div className="project-number">01</div>
-      <h3>Carbon Sync</h3>
-      <p>
-        An AI-powered carbon footprint tracking
-        platform that helps users understand and
-        reduce their environmental impact.
-      </p>
-      <div className="tech-stack">
-        <span>React</span>
-        <span>FastAPI</span>
-        <span>Python</span>
-      </div>
-      <a href="https://github.com/keerthanasanga">
-        View Project →
-      </a>
-    </div>
-
-    <motion.div
-  className="project-card"
-  variants={{
-    hidden: { opacity: 0, y: 60 },
-    visible: { opacity: 1, y: 0 }
-  }}
-  transition={{ duration: 0.6 }}
->
-      <div className="project-number">02</div>
-      <h3>Campus Buddy</h3>
-      <p>
-        An AI-powered campus assistant designed
-        to help students get useful information
-        and assistance.
-      </p>
-      <div className="tech-stack">
-        <span>Python</span>
-        <span>Google ADK</span>
-        <span>Gemini</span>
-      </div>
-      <a href="https://github.com/keerthanasanga">
-        View Project →
-      </a>
+    className="section-heading"
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.7 }}
+  >
+    <p className="section-subtitle">MY WORK</p>
+    <h2>
+      Featured <span>Projects</span>
+    </h2>
+    <p className="section-description">
+      A collection of projects I've built while exploring and learning
+      new technologies.
+    </p>
   </motion.div>
 
-    <div className="project-card">
-      <div className="project-number">03</div>
-      <h3>MemoryGap AI</h3>
-      <p>
-        An AI-based technical memory system
-        designed to preserve and organize
-        important project knowledge.
-      </p>
-      <div className="tech-stack">
-        <span>AI</span>
-        <span>Web Development</span>
-      </div>
-      <a href="https://github.com/keerthanasanga">
-        View Project →
-      </a>
-    </div>
+  <div className="projects-grid">
+    {projects.map((project, index) => (
+      <motion.div
+        className="project-card"
+        key={project.title}
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6, delay: index * 0.15 }}
+        whileHover={{ y: -12, scale: 1.02 }}
+      >
+        <div className="project-number">
+          0{index + 1}
+        </div>
 
-</motion.div>
+        <div className="project-card-content">
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
 
+          <div className="project-tech">
+            {project.technologies.map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
+          </div>
+
+          <div className="project-links">
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub ↗
+            </a>
+
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Live Demo ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </motion.div>
+    ))}
+  </div>
 </section>
 
 
