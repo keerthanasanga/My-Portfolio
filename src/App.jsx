@@ -5,6 +5,45 @@ import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const navItems = [
+  { name: 'Home', id: 'home' },
+  { name: 'About', id: 'about' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Certificates', id: 'certificates' },
+  { name: 'Education', id: 'education' },
+  { name: 'Achievements', id: 'achievements' },
+  { name: 'Projects', id: 'projects' },
+  { name: 'Contact', id: 'contact' }
+];
+
+const skillGroups = [
+  {
+    title: 'Technical Skills',
+    id: 'technical',
+    skills: [
+      { name: 'HTML', mark: '5', accent: 'html' },
+      { name: 'CSS', mark: '#', accent: 'css' },
+      { name: 'JavaScript', mark: 'JS', accent: 'javascript' },
+      { name: 'React', mark: '✳', accent: 'react' },
+      { name: 'Java', mark: 'J', accent: 'java' },
+      { name: 'SQL', mark: 'SQL', accent: 'sql' },
+      { name: 'Git', mark: 'git', accent: 'git' },
+      { name: 'GitHub', mark: 'GH', accent: 'github' },
+    ],
+  },
+  {
+    title: 'Non-Technical Skills',
+    id: 'non-technical',
+    skills: [
+      { name: 'Singing', mark: 'S', accent: 'singing' },
+      { name: 'Logical Thinking', mark: 'LT', accent: 'logic' },
+      { name: 'Dancing', mark: 'D', accent: 'dancing' },
+      { name: 'Communication', mark: 'C', accent: 'communication' },
+      { name: 'Reading Books', mark: 'RB', accent: 'reading' },
+    ],
+  },
+];
+
 function App() {
   const [formData, setFormData] = useState({
   name: '',
@@ -15,40 +54,127 @@ function App() {
 
 const [activeSection, setActiveSection] = useState('home');
 const [menuOpen, setMenuOpen] = useState(false);
-const navItems = [
-  { name: 'Home', id: 'home' },
-  { name: 'About', id: 'about' },
-  { name: 'Skills', id: 'skills' },
-  { name: 'Education', id: 'education' },
-  { name: 'Achievements', id: 'achievements' },
-  { name: 'Projects', id: 'projects' },
-  { name: 'Contact', id: 'contact' }
-];  
+const [projectFilter, setProjectFilter] = useState('All');
+const [projectSearch, setProjectSearch] = useState('');
+const [theme, setTheme] = useState(() => (
+  localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
+));
+
+useEffect(() => {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem('portfolio-theme', theme);
+}, [theme]);
+
+const educationJourney = [
+  {
+    period: '2022',
+    status: 'Completed',
+    qualification: '10th Class',
+    institution: 'ZPGHS',
+    description: 'Completed secondary school with 95 percent.',
+    score: '95%',
+  },
+  {
+    period: '2024',
+    status: 'Completed',
+    qualification: 'Pre-University (Intermediate)',
+    institution: 'RGUKT University',
+    description: 'Completed pre-university studies with 92 percent.',
+    score: '92%',
+  },
+  {
+    period: 'Current',
+    status: 'In progress · 3rd year',
+    qualification: 'Bachelor of Technology',
+    institution: 'Computer Science & Engineering',
+    description: 'Currently pursuing the third year of B.Tech with 93 percent.',
+    score: '93%',
+  },
+];
 
 const projects = [
   {
+    title: "Campus Connect",
+    category: "Full Stack",
+    preview: "campus",
+    image: "/campus-connect.png",
+    description:
+      "A transparent campus complaint and resolution portal where students and faculty can submit, track, and resolve concerns in real time.",
+    technologies: ["React", "FastAPI", "Python", "PostgreSQL"],
+    github: "https://github.com/keerthanasanga/CampusConnect",
+    demo: "https://campusconnect-3pq3.onrender.com",
+  },
+  {
     title: "Library Management System",
+    category: "Java",
+    preview: "library",
     description:
       "A system to manage books, student records, book issuing, and returns efficiently.",
     technologies: ["Java", "MySQL", "HTML", "CSS"],
-    github: "YOUR_GITHUB_REPOSITORY_LINK",
+    github: "https://github.com/keerthanasanga/Library_Management",
     demo: "",
   },
   {
-    title: "Tic Tac Toe",
+    title: "Todo App",
+    category: "Web",
+    preview: "todo",
     description:
-      "An interactive Tic Tac Toe game with a clean interface and game-winning logic.",
+      "A simple task manager for organizing daily todos with a clean, responsive interface.",
     technologies: ["HTML", "CSS", "JavaScript"],
-    github: "YOUR_GITHUB_REPOSITORY_LINK",
+    github: "https://github.com/keerthanasanga/my-todo-app",
     demo: "",
   },
   {
     title: "Resume Craft",
+    category: "Web",
+    preview: "resume",
     description:
       "A project designed to help users create and organize professional resumes.",
     technologies: ["HTML", "CSS", "JavaScript"],
-    github: "YOUR_GITHUB_REPOSITORY_LINK",
+    github: "https://github.com/keerthanasanga/ResumeCraft",
     demo: "",
+  },
+];
+
+const projectFilters = ['All', 'Web', 'Java', 'Full Stack'];
+const filteredProjects = projects.filter((project) => {
+  const matchesCategory = projectFilter === 'All' || project.category === projectFilter;
+  const searchTerm = projectSearch.trim().toLowerCase();
+  const matchesSearch = !searchTerm || [
+    project.title,
+    project.description,
+    ...project.technologies,
+  ].some((value) => value.toLowerCase().includes(searchTerm));
+
+  return matchesCategory && matchesSearch;
+});
+
+const certificates = [
+  {
+    title: 'Introduction to Java',
+    issuer: 'SoloLearn',
+    image: '/certificates/sololearn-introduction-to-java.jpeg',
+  },
+  {
+    title: 'Java Basics',
+    issuer: 'Unstop',
+    image: '/certificates/unstop-java-basics.jpeg',
+  },
+  {
+    title: 'Python Skill Up',
+    issuer: 'GeeksforGeeks · Nation SkillUp',
+    image: '/certificates/gfg-python-skill-up.jpeg',
+  },
+  {
+    title: 'Computer Basic Course',
+    issuer: 'Technology Channel',
+    image: '/certificates/computer-basics.jpeg',
+    orientation: 'portrait',
+  },
+  {
+    title: 'Hackathon Participation',
+    issuer: 'MLH Hackathon',
+    image: '/certificates/hackathon-participation.jpeg',
   },
 ];
 
@@ -140,6 +266,20 @@ const handleSubmit = async (e) => {
     ))}
   </div>
 
+  <button
+    className="theme-toggle"
+    type="button"
+    onClick={() => setTheme((currentTheme) => currentTheme === 'dark' ? 'light' : 'dark')}
+    aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+    aria-pressed={theme === 'light'}
+    title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+  >
+    <span className="theme-toggle-icon" aria-hidden="true">
+      {theme === 'dark' ? '☀' : '☾'}
+    </span>
+    <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+  </button>
+
   <a
     href="#contact"
     className="hire-btn"
@@ -181,12 +321,29 @@ const handleSubmit = async (e) => {
 
           <div className="hero-buttons">
             <a href="#projects" className="primary-btn">
-              Explore My Work
+              Explore My Work <span aria-hidden="true">↗</span>
             </a>
 
             <a href="#contact" className="secondary-btn">
               Contact Me
             </a>
+
+            <a
+              href="/resume.pdf"
+              className="secondary-btn resume-btn"
+              download="Keerthana-Sanga-Resume.pdf"
+            >
+              Download Resume <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div className="hero-stats" aria-label="DSA progress">
+            <div className="stat-number">50</div>
+            <div className="stat-copy">
+              <span className="stat-label">DSA PROBLEMS SOLVED</span>
+              <span className="stat-detail">Striver Sheet</span>
+            </div>
+            <span className="stat-mark" aria-hidden="true">↗</span>
           </div>
 
         </div>
@@ -308,52 +465,101 @@ const handleSubmit = async (e) => {
 </motion.section>
 
 {/* Skills Section */}
-
-{/* Skills Section */}
 <section className="skills" id="skills">
 
-  <p className="section-label">WHAT I WORK WITH</p>
-  <h2>My <span>Skills</span></h2>
+  <div className="skills-heading">
+    <div>
+      <p className="section-label">WHAT I WORK WITH</p>
+      <h2>My <span>Skills</span></h2>
+    </div>
+    <p className="skills-intro">
+      The technical tools I use and the personal strengths I bring to every project.
+    </p>
+  </div>
 
-  <motion.div
-    className="skills-grid"
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true, amount: 0.2 }}
-    variants={{
-      hidden: {},
-      visible: {
-        transition: {
-          staggerChildren: 0.15
-        }
-      }
-    }}
-  >
-    {[
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'React',
-      'Java',
-      'SQL',
-      'Git',
-      'GitHub'
-    ].map((skill) => (
-      <motion.div
-        className="skill-card"
-        key={skill}
-        variants={{
-          hidden: { opacity: 0, y: 40 },
-          visible: { opacity: 1, y: 0 }
-        }}
-        transition={{ duration: 0.5 }}
-        whileHover={{ scale: 1.08 }}
-      >
-        {skill}
-      </motion.div>
+  <div className="skills-groups">
+    {skillGroups.map((group) => (
+      <div className="skill-group" key={group.id} aria-labelledby={`skills-${group.id}`}>
+        <div className="skill-group-heading">
+          <h3 id={`skills-${group.id}`}>{group.title}</h3>
+          <span>{String(group.skills.length).padStart(2, '0')} skills</span>
+        </div>
+        <div className="skills-grid" role="list">
+          {group.skills.map((skill, index) => (
+            <motion.div
+              className="skill-chip"
+              key={skill.name}
+              role="listitem"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.3, delay: index * 0.035 }}
+            >
+              <span className={`skill-mark skill-mark-${skill.accent}`} aria-hidden="true">
+                {skill.mark}
+              </span>
+              <span className="skill-name">{skill.name}</span>
+            </motion.div>
+          ))}
+        </div>
+      </div>
     ))}
+  </div>
+
+</section>
+
+{/* Certificates Section */}
+<section className="certificates-section" id="certificates">
+  <motion.div
+    className="section-heading"
+    initial={{ opacity: 0, y: 40 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.7 }}
+  >
+    <p className="section-subtitle">CONTINUOUS LEARNING</p>
+    <h2>
+      Courses &amp; <span>Certificates</span>
+    </h2>
+    <p className="section-description">
+      Course achievements and event participation from learning platforms and
+      technology communities.
+    </p>
   </motion.div>
 
+  <div className="certificates-grid">
+    {certificates.map((certificate, index) => (
+      <motion.article
+        className="certificate-card"
+        key={certificate.title}
+        initial={{ opacity: 0, y: 35 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: index * 0.12 }}
+        whileHover={{ y: -7 }}
+      >
+        <div className={`certificate-preview${certificate.orientation === 'portrait' ? ' certificate-preview-portrait' : ''}`}>
+          <a
+            className="certificate-image-link"
+            href={certificate.image}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open full-size ${certificate.title} certificate`}
+          >
+            <img src={certificate.image} alt={`${certificate.title} certificate from ${certificate.issuer}`} />
+            <span className="certificate-open-label">Open full-size ↗</span>
+          </a>
+        </div>
+
+        <div className="certificate-details">
+          <div>
+            <p className="certificate-issuer">{certificate.issuer}</p>
+            <h3>{certificate.title}</h3>
+          </div>
+        </div>
+      </motion.article>
+    ))}
+  </div>
 </section>
 
 
@@ -375,8 +581,39 @@ const handleSubmit = async (e) => {
     </p>
   </motion.div>
 
+  <div className="project-toolbar">
+    <div className="project-filters" role="group" aria-label="Filter projects by category">
+      {projectFilters.map((filter) => (
+        <button
+          className={`project-filter${projectFilter === filter ? ' is-active' : ''}`}
+          key={filter}
+          type="button"
+          aria-pressed={projectFilter === filter}
+          onClick={() => setProjectFilter(filter)}
+        >
+          {filter === 'All' ? 'All projects' : filter}
+        </button>
+      ))}
+    </div>
+
+    <label className="project-search">
+      <span className="sr-only">Search projects</span>
+      <span className="search-icon" aria-hidden="true">⌕</span>
+      <input
+        type="search"
+        placeholder="Search projects or tech"
+        value={projectSearch}
+        onChange={(event) => setProjectSearch(event.target.value)}
+      />
+    </label>
+  </div>
+
+  <p className="project-result-count" aria-live="polite">
+    Showing {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'}
+  </p>
+
   <div className="projects-grid">
-    {projects.map((project, index) => (
+    {filteredProjects.map((project, index) => (
       <motion.div
         className="project-card"
         key={project.title}
@@ -386,11 +623,66 @@ const handleSubmit = async (e) => {
         transition={{ duration: 0.6, delay: index * 0.15 }}
         whileHover={{ y: -12, scale: 1.02 }}
       >
-        <div className="project-number">
-          0{index + 1}
+        <div className={`project-preview project-preview-${project.preview}`} aria-hidden="true">
+          <div className="project-preview-topbar">
+            <span></span><span></span><span></span>
+            <span className="preview-label">{project.category} / PROJECT</span>
+          </div>
+          {project.image && (
+            <img
+              className="project-preview-image"
+              src={project.image}
+              alt=""
+              loading="lazy"
+            />
+          )}
+          {project.preview === 'library' && (
+            <div className="library-art">
+              <span className="library-book book-one"></span>
+              <span className="library-book book-two"></span>
+              <span className="library-book book-three"></span>
+              <span className="library-base"></span>
+            </div>
+          )}
+          {project.preview === 'todo' && (
+            <div className="todo-art">
+              <div className="todo-art-heading">
+                <span>Today&apos;s tasks</span>
+                <span className="todo-art-count">03</span>
+              </div>
+              <div className="todo-art-task is-done">
+                <span className="todo-art-check">✓</span>
+                <span>Plan the day</span>
+              </div>
+              <div className="todo-art-task">
+                <span className="todo-art-check"></span>
+                <span>Finish project work</span>
+              </div>
+              <div className="todo-art-task">
+                <span className="todo-art-check"></span>
+                <span>Review study notes</span>
+              </div>
+              <div className="todo-art-add">
+                <span>+</span> Add a new task
+              </div>
+            </div>
+          )}
+          {project.preview === 'resume' && (
+            <div className="resume-art">
+              <span className="resume-avatar"></span>
+              <span className="resume-line resume-line-long"></span>
+              <span className="resume-line resume-line-medium"></span>
+              <span className="resume-rule"></span>
+              <span className="resume-line resume-line-wide"></span>
+              <span className="resume-line resume-line-short"></span>
+              <span className="resume-line resume-line-wide"></span>
+            </div>
+          )}
+          <span className="project-number">{String(projects.indexOf(project) + 1).padStart(2, '0')}</span>
         </div>
 
         <div className="project-card-content">
+          <span className="project-category">{project.category} development</span>
           <h3>{project.title}</h3>
           <p>{project.description}</p>
 
@@ -401,13 +693,13 @@ const handleSubmit = async (e) => {
           </div>
 
           <div className="project-links">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub ↗
-            </a>
+            {project.github ? (
+              <a href={project.github} target="_blank" rel="noreferrer">
+                Source code <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <span className="project-link-pending">Repository link coming soon</span>
+            )}
 
             {project.demo && (
               <a
@@ -423,37 +715,66 @@ const handleSubmit = async (e) => {
       </motion.div>
     ))}
   </div>
+
+  {filteredProjects.length === 0 && (
+    <p className="project-empty-state" role="status">
+      No projects match that search. Try another title or technology.
+    </p>
+  )}
 </section>
 
 
 {/* Education Section */}
 <section className="education" id="education">
 
-  <p className="section-label">MY JOURNEY</p>
-  <h2>My <span>Education</span></h2>
-
-  <div className="education-container">
-
-    <div className="education-card">
-      <span className="edu-year">Currently Pursuing</span>
-      <h3>Bachelor of Technology</h3>
-      <h4>Computer Science and Engineering</h4>
-      <p>
-        Building strong foundations in programming,
-        data structures, software development and
-        computer science fundamentals.
-      </p>
-    </div>
-
-    <div className="education-card">
-      <span className="edu-year">Previous Education</span>
-      <h3>Intermediate</h3>
-      <p>
-        Add your college name, stream and completion year here.
-      </p>
-    </div>
-
+  <div className="education-heading">
+    <p className="section-label">ACADEMIC MILESTONES</p>
+    <h2>My Education <span>Journey</span></h2>
+    <p className="education-intro">
+      From secondary school to my current CSE degree, each milestone is part
+      of my learning journey.
+    </p>
   </div>
+
+  <ol className="education-timeline">
+    {educationJourney.map((stage, index) => (
+      <li
+        className={`education-entry${index === educationJourney.length - 1 ? ' is-current' : ''}`}
+        key={stage.qualification}
+      >
+        <article className="education-card">
+          <div className="education-card-top">
+            <span className="edu-year">{stage.period}</span>
+            <span className="education-status">
+              {stage.status}
+            </span>
+          </div>
+
+          <h3>{stage.qualification}</h3>
+          <h4>{stage.institution}</h4>
+          <p>{stage.description}</p>
+
+          <div className="education-score">
+            <div className="education-score-label">
+              <span>Percentage</span>
+              <strong>{stage.score}</strong>
+            </div>
+            <div
+              className="education-score-track"
+              role="img"
+              aria-label={`${stage.score} score`}
+            >
+              <span style={{ width: stage.score }}></span>
+            </div>
+          </div>
+        </article>
+
+        <span className="education-marker" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      </li>
+    ))}
+  </ol>
 </section>
 
 {/* Achievements Section */}
@@ -485,82 +806,120 @@ const handleSubmit = async (e) => {
 {/* Contact Section */}
 <section className="contact" id="contact">
 
-  <p className="section-label">GET IN TOUCH</p>
-
-  <h2>Let's Work <span>Together</span></h2>
-
-  <p className="contact-description">
-    Have an idea or an opportunity? I'd love to
-    connect and discuss it with you.
-  </p>
+  <div className="contact-heading">
+    <div>
+      <p className="section-label">GET IN TOUCH</p>
+      <h2>Let's <span>Connect</span></h2>
+    </div>
+    <p className="contact-description">
+      Have an idea, a project, or an opportunity? Send a message and let's start a conversation.
+    </p>
+  </div>
 
   <div className="contact-container">
 
     <div className="contact-info">
-      <h3>Let's Connect</h3>
+      <p className="contact-kicker">OPEN TO A CONVERSATION</p>
+      <h3>Let&apos;s make something meaningful.</h3>
+      <p className="contact-info-description">
+        I&apos;m always happy to connect with people who enjoy building thoughtful things with technology.
+      </p>
 
-      <p>Email: YOUR_EMAIL@gmail.com</p>
+      <div className="contact-socials">
+        <a
+          className="contact-social-link"
+          href="https://www.linkedin.com/in/sanga-keerthana-a9b259320"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="contact-social-mark" aria-hidden="true">in</span>
+          <span className="contact-social-copy">
+            <span>PROFESSIONAL NETWORK</span>
+            <strong>LinkedIn</strong>
+          </span>
+          <span className="contact-social-arrow" aria-hidden="true">↗</span>
+        </a>
 
-      <a
-        href="https://www.linkedin.com/in/sanga-keerthana-a9b259320"
-        target="_blank"
-        rel="noreferrer"
-      >
-        LinkedIn Profile ↗
-      </a>
-
-      <a
-        href="https://github.com/keerthanasanga"
-        target="_blank"
-        rel="noreferrer"
-      >
-        GitHub Profile ↗
-      </a>
+        <a
+          className="contact-social-link"
+          href="https://github.com/keerthanasanga"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="contact-social-mark" aria-hidden="true">GH</span>
+          <span className="contact-social-copy">
+            <span>CODE &amp; PROJECTS</span>
+            <strong>GitHub</strong>
+          </span>
+          <span className="contact-social-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
 
     <form className="contact-form" onSubmit={handleSubmit}>
 
-      <input
-        type="text"
-        name="name"
-        placeholder="Your Name"
-        value={formData.name}
-        onChange={handleChange}
-        required
-        minLength={2}
-      />
+      <div className="contact-form-heading">
+        <p className="contact-kicker">SEND A MESSAGE</p>
+        <h3>Tell me about your idea</h3>
+        <p>Fill in the details below and I&apos;ll be in touch.</p>
+      </div>
 
-      <input
-        type="email"
-        name="email"
-        placeholder="Your Email"
-        value={formData.email}
-        onChange={handleChange}
-        required
-      />
+      <div className="contact-fields">
+        <label className="contact-field">
+          <span>Your name</span>
+          <input
+            type="text"
+            name="name"
+            placeholder="Jane Doe"
+            value={formData.name}
+            onChange={handleChange}
+            required
+            minLength={2}
+          />
+        </label>
 
-      <input
-        type="text"
-        name="subject"
-        placeholder="Subject"
-        value={formData.subject}
-        onChange={handleChange}
-        required
-        minLength={3}
-      />
+        <label className="contact-field">
+          <span>Your email</span>
+          <input
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </label>
 
-      <textarea
-        name="message"
-        placeholder="Your Message"
-        rows="5"
-        value={formData.message}
-        onChange={handleChange}
-        required
-        minLength={10}
-      />
+        <label className="contact-field contact-field-full">
+          <span>Subject</span>
+          <input
+            type="text"
+            name="subject"
+            placeholder="What would you like to discuss?"
+            value={formData.subject}
+            onChange={handleChange}
+            required
+            minLength={3}
+          />
+        </label>
 
-      <button type="submit" disabled={loading}>
-        {loading ? 'Sending...' : 'Send Message'}
+        <label className="contact-field contact-field-full">
+          <span>Your message</span>
+          <textarea
+            name="message"
+            placeholder="Share a few details..."
+            rows="5"
+            value={formData.message}
+            onChange={handleChange}
+            required
+            minLength={10}
+          />
+        </label>
+      </div>
+
+      <button className="contact-submit" type="submit" disabled={loading}>
+        <span>{loading ? 'Sending...' : 'Send Message'}</span>
+        {!loading && <span aria-hidden="true">↗</span>}
       </button>
 
       {status && (
