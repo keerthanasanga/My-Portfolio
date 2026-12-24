@@ -56,13 +56,10 @@ const [activeSection, setActiveSection] = useState('home');
 const [menuOpen, setMenuOpen] = useState(false);
 const [projectFilter, setProjectFilter] = useState('All');
 const [projectSearch, setProjectSearch] = useState('');
-const [theme, setTheme] = useState(() => (
-  localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
-));
+const [theme, setTheme] = useState('dark');
 
 useEffect(() => {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem('portfolio-theme', theme);
 }, [theme]);
 
 const educationJourney = [
@@ -122,7 +119,7 @@ const projects = [
       "A simple task manager for organizing daily todos with a clean, responsive interface.",
     technologies: ["HTML", "CSS", "JavaScript"],
     github: "https://github.com/keerthanasanga/my-todo-app",
-    demo: "",
+    demo: "https://todo-app-byya-git-main-keerthanasangas-projects.vercel.app/",
   },
   {
     title: "Resume Craft",
