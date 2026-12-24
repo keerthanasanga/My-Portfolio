@@ -324,10 +324,6 @@ const handleSubmit = async (e) => {
               Explore My Work <span aria-hidden="true">↗</span>
             </a>
 
-            <a href="#contact" className="secondary-btn">
-              Contact Me
-            </a>
-
             <a
               href="/resume.pdf"
               className="secondary-btn resume-btn"
@@ -337,13 +333,48 @@ const handleSubmit = async (e) => {
             </a>
           </div>
 
-          <div className="hero-stats" aria-label="DSA progress">
-            <div className="stat-number">50</div>
-            <div className="stat-copy">
-              <span className="stat-label">DSA PROBLEMS SOLVED</span>
-              <span className="stat-detail">Striver Sheet</span>
+          <div className="hero-socials" aria-label="Connect with me">
+            <span>Connect with me</span>
+            <a
+              href="https://github.com/keerthanasanga"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub profile"
+            >
+              <span aria-hidden="true">GH</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/sanga-keerthana-a9b259320"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn profile"
+            >
+              <span aria-hidden="true">in</span>
+            </a>
+          </div>
+
+          <div className="hero-stats" aria-label="Portfolio highlights">
+            <div className="hero-stat">
+              <span className="stat-number">50</span>
+              <span className="stat-copy">
+                <span className="stat-label">DSA PROBLEMS</span>
+                <span className="stat-detail">Solved</span>
+              </span>
             </div>
-            <span className="stat-mark" aria-hidden="true">↗</span>
+            <div className="hero-stat">
+              <span className="stat-number">{projects.length}</span>
+              <span className="stat-copy">
+                <span className="stat-label">PROJECTS</span>
+                <span className="stat-detail">Showcased</span>
+              </span>
+            </div>
+            <div className="hero-stat">
+              <span className="stat-number">{certificates.length}</span>
+              <span className="stat-copy">
+                <span className="stat-label">CERTIFICATES</span>
+                <span className="stat-detail">Earned</span>
+              </span>
+            </div>
           </div>
 
         </div>
@@ -468,32 +499,35 @@ const handleSubmit = async (e) => {
 <section className="skills" id="skills">
 
   <div className="skills-heading">
-    <div>
-      <p className="section-label">WHAT I WORK WITH</p>
-      <h2>My <span>Skills</span></h2>
-    </div>
+    <p className="section-label">MY SKILLS</p>
+    <h2>Technologies <span>I Work With</span></h2>
     <p className="skills-intro">
-      The technical tools I use and the personal strengths I bring to every project.
+      Technical tools and personal strengths I bring to every project.
     </p>
   </div>
 
   <div className="skills-groups">
     {skillGroups.map((group) => (
-      <div className="skill-group" key={group.id} aria-labelledby={`skills-${group.id}`}>
+      <div
+        className={`skill-group skill-group-${group.id}`}
+        key={group.id}
+        role="group"
+        aria-labelledby={`skills-${group.id}`}
+      >
         <div className="skill-group-heading">
           <h3 id={`skills-${group.id}`}>{group.title}</h3>
-          <span>{String(group.skills.length).padStart(2, '0')} skills</span>
         </div>
         <div className="skills-grid" role="list">
           {group.skills.map((skill, index) => (
             <motion.div
-              className="skill-chip"
+              className="skill-card"
               key={skill.name}
               role="listitem"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.3, delay: index * 0.035 }}
+              whileHover={{ y: -2 }}
             >
               <span className={`skill-mark skill-mark-${skill.accent}`} aria-hidden="true">
                 {skill.mark}
